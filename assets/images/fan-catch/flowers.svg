@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <linearGradient id="wrap" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset=".65" stop-color="#ffb6ee"/><stop offset="1" stop-color="#a549ec"/></linearGradient>
+  <g id="rose">
+    <circle r="16" fill="currentColor" stroke="#92104f" stroke-width="2"/>
+    <path d="M-14 3Q-10-17 3-10T4 2Q-2 7-4 0Q-4-6 3-4M4 4Q13 3 14-3" fill="none" stroke="#ffe0ef" stroke-width="3"/>
+    <path d="M-12-3Q-6 14 13 5Q2 22-12 8" fill="#b71362"/>
+  </g>
+</defs>
+<g transform="rotate(24 50 50)" stroke="white" stroke-width="3">
+  <path d="M44 73 12 19 46 6 88 19 56 73 64 91H36Z" fill="url(#wrap)"/>
+  <path d="M41 52Q5 48 7 22L34 32Q11 13 28 6L52 24Q69 0 84 13L75 31 94 26Q86 49 59 57Z" fill="#48ef8e" stroke="#126953"/>
+  <use href="#rose" x="49" y="19" color="#ff284d"/>
+  <use href="#rose" x="28" y="32" color="#ff74bd"/>
+  <use href="#rose" x="70" y="32" color="#ff5092"/>
+  <use href="#rose" x="49" y="43" color="#ff214a"/>
+  <path d="M41 73 10 40 49 56 89 39 57 73Z" fill="url(#wrap)"/>
+  <path d="M50 70Q22 52 30 77Q37 80 50 70Q76 51 70 77Q62 81 50 70L38 87M50 70 60 86" fill="#ff3a92" stroke="#a21068" stroke-width="4"/>
+  <circle cx="50" cy="70" r="6" fill="#ffcb45" stroke="#e36332"/>
+</g>
+</svg>

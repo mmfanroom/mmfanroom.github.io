@@ -134,6 +134,32 @@ main { display: block; }
 .nav-toggle { display: none; background: none; border: 0; color: var(--text); cursor: pointer; padding: 6px; }
 .nav-toggle svg { width: 26px; height: 26px; }
 
+/* ---------- Game navigation ---------- */
+.fan-game-tabs {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #0d0a25;
+}
+.fan-game-tabs a {
+  padding: 10px clamp(3px, 1.4vw, 12px);
+  color: var(--muted);
+  font: 700 clamp(.62rem, 2.8vw, .72rem)/1 var(--font-head);
+  white-space: nowrap;
+  text-align: center;
+  border-radius: 4px;
+}
+.fan-game-tabs a:hover { color: var(--text); }
+.fan-game-tabs a.active {
+  color: var(--text);
+  background: #25204b;
+  box-shadow: inset 0 -2px 0 var(--pink);
+}
+.game-intro .fan-game-tabs a.active { box-shadow: inset 0 -2px 0 var(--blue-br); }
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative; overflow: hidden;

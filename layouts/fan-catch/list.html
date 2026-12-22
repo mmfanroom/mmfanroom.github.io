@@ -1,0 +1,77 @@
+{{ define "main" }}
+{{ $arena := (resources.Get "images/fan-catch/arena.png").Process "webp q86" }}
+{{ $artists := (resources.Get "images/fan-catch/artists.png").Process "resize 1440x webp q88" }}
+<section class="container catch-page">
+  <header class="catch-intro">
+    <div>
+      <h1>Fan <span>Catch</span></h1>
+      <p>Catch gifts from the crowd. Dodge the tomatoes!</p>
+    </div>
+    {{ partial "game-tabs.html" . }}
+  </header>
+
+  <div id="catch-game" style="--arena:url('{{ $arena.RelPermalink }}'); --artists:url('{{ $artists.RelPermalink }}')">
+    <div class="catch-stage">
+      <canvas id="catch-board" tabindex="0" hidden aria-label="Move your gift box with the left and right arrows, A and D, or drag across the stage. Press P to pause."></canvas>
+      <div class="catch-bar">
+        <div id="catch-record">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7m11-7h4q0 7-5 7M12 15v5m-5 1h10"/></svg>
+          Best <strong id="catch-best">0</strong>
+        </div>
+        <div id="catch-stats" hidden>
+          <span class="catch-face"></span>
+          <div>Score<strong id="catch-score">0</strong></div>
+          <div>Streak<strong id="catch-streak">0</strong></div>
+          <div>Time<strong id="catch-time">45s</strong></div>
+        </div>
+        <button type="button" id="catch-pause" hidden aria-label="Pause game" title="Pause (P)">{{ partial "icon.html" "pause" }}</button>
+        <button type="button" id="catch-sound" aria-label="Sound" aria-pressed="false" title="Sound">
+          {{ partial "icon.html" "volume-off" }}{{ partial "icon.html" "volume" }}
+        </button>
+      </div>
+
+      <div class="catch-menu" id="catch-picker">
+        <h2>Choose your artist</h2>
+        <div class="catch-artists" role="group" aria-label="Artist">
+          {{ range $i, $name := slice "Marcus" "Martinus" "Emma" }}
+          <button type="button" data-artist="{{ $name }}" aria-pressed="{{ eq $i 0 }}">
+            <span class="catch-face"></span>
+            <strong>{{ $name }}</strong>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 12 4 4 8-8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          {{ end }}
+        </div>
+        <button type="button" class="catch-play" id="catch-start">{{ partial "icon.html" "play" }} Play as <span>Marcus</span></button>
+        <p>Move with <kbd>←</kbd> <kbd>→</kbd> or drag to catch <b>·</b> 45 seconds</p>
+        <noscript>Enable JavaScript to play Fan Catch.</noscript>
+      </div>
+
+      <div class="catch-menu" id="catch-result" hidden>
+        <span class="catch-face"></span>
+        <div role="status">
+          <h2 id="catch-title"></h2>
+          <p id="catch-summary"></p>
+        </div>
+        <button type="button" class="catch-play" id="catch-next"></button>
+        <button type="button" id="catch-back">Change artist</button>
+      </div>
+    </div>
+
+    <ul class="catch-gifts" aria-label="Gift points">
+      {{ range slice (slice "flowers" "Flowers" "+10") (slice "letter" "Fan letter" "+15") (slice "bear" "Teddy bear" "+25") (slice "star" "Gold star" "+50") (slice "tomato" "Tomato" "−20") }}
+        {{ $key := index . 0 }}
+        {{ $item := resources.Get (printf "images/fan-catch/%s.svg" $key) | fingerprint }}
+        <li><img src="{{ $item.RelPermalink }}" data-item="{{ $key }}" width="48" height="48" alt="">
+          <div>{{ index . 1 }}<strong>{{ index . 2 }}</strong></div>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+  <p class="catch-tip">Catch 5 in a row for <strong>2×</strong> points and 10 for <strong>3×</strong>. A missed gift or a tomato breaks your streak.</p>
+</section>
+
+{{ range slice "js/fan-catch-core.js" "js/fan-catch.js" }}
+  {{ $script := resources.Get . | minify | fingerprint }}
+  <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}"></script>
+{{ end }}
+{{ end }}
