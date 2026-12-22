@@ -32,30 +32,6 @@
   text-transform: uppercase;
 }
 
-.fan-game-tabs {
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: #0d0a25;
-}
-
-.fan-game-tabs a {
-  padding: 8px 12px;
-  color: var(--muted);
-  font: 700 0.72rem/1 var(--font-head);
-  text-align: center;
-  border-radius: 4px;
-}
-
-.fan-game-tabs a:hover { color: var(--text); }
-.fan-game-tabs a.active {
-  color: var(--text);
-  background: #25204b;
-  box-shadow: inset 0 -2px 0 var(--blue-br);
-}
-
 .game-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;

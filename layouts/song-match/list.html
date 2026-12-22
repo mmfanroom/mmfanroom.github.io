@@ -7,10 +7,7 @@
         <h1>Setlist <span>Sprint</span></h1>
         <p>Catch the right tracks before the beat drops.</p>
       </div>
-      <nav class="fan-game-tabs" aria-label="Fan games">
-        <a href="{{ "/game/" | relURL }}">Stage Rush</a>
-        <a href="{{ "/song-match/" | relURL }}" class="active" aria-current="page">Setlist Sprint</a>
-      </nav>
+      {{ partial "game-tabs.html" . }}
     </header>
 
     <div class="setlist-shell" id="setlist-sprint" data-game-status="ready">

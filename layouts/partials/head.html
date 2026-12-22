@@ -32,8 +32,8 @@
     {{ end }}
   {{ end }}
 
-  {{ if eq .Section "game" }}
-    {{ with resources.Get "css/game.css" }}
+  {{ if in (slice "game" "fan-catch") .Section }}
+    {{ with resources.Get (printf "css/%s.css" .Section) }}
       {{ if hugo.IsProduction }}
         {{ $gameCSS := . | minify | fingerprint }}
         <link rel="stylesheet" href="{{ $gameCSS.RelPermalink }}" integrity="{{ $gameCSS.Data.Integrity }}">

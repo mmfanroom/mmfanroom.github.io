@@ -1,0 +1,6 @@
+<nav class="fan-game-tabs" aria-label="Fan games">
+  {{ range slice "game" "song-match" "fan-catch" }}
+    {{ $game := site.GetPage . }}
+    <a href="{{ $game.RelPermalink }}"{{ if eq $.Section . }} class="active" aria-current="page"{{ end }}>{{ $game.Title }}</a>
+  {{ end }}
+</nav>

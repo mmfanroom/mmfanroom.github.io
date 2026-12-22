@@ -13,6 +13,7 @@ music, memories, concerts, timelines and fan moments.
 - Plain CSS design system in `assets/css/main.css` (dark theme, neon accents).
 - Stage Rush uses an HTML5 Canvas renderer and a testable vanilla JavaScript game core.
 - Setlist Sprint is a responsive song-matching game driven by `data/songs.yaml`.
+- Fan Catch (`/fan-catch/`) is a 45-second stage game with keyboard, mouse and touch controls. Its scoring and throw physics live in `assets/js/fan-catch-core.js`.
 - The Fan Quiz uses a testable vanilla JavaScript engine and data from `data/quiz.yaml`.
 - Content is **data-driven**: most page content lives in `data/*.yaml`, so you can
   edit songs, timeline entries, fan posts etc. without touching templates.
